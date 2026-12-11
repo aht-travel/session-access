@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d33">
+  <title>Join the Live Presentation</title>
+  <style>
+    :root {
+      --navy: #101d33;
+      --navy-2: #1a3150;
+      --ink: #1c2b40;
+      --muted: #64748b;
+      --paper: #ffffff;
+      --page: #f4f6fa;
+      --line: #e5eaf1;
+      --gold: #e6b84f;
+      --gold-dark: #936416;
+      --green: #147653;
+      --red: #b42332;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 34px 16px 48px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(53,91,137,.42), transparent 48%),
+        linear-gradient(180deg, var(--navy) 0, #162943 300px, var(--page) 300px, var(--page) 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    .page { width: 100%; max-width: 790px; margin: 0 auto; }
+    .join-card {
+      position: relative;
+      overflow: hidden;
+      padding: 38px 30px 32px;
+      text-align: center;
+      background: rgba(255,255,255,.98);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 25px;
+      box-shadow: 0 22px 65px rgba(4,16,32,.24);
+    }
+    .join-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, #c99535, #f5d98e, #c99535);
+    }
+    .eyebrow {
+      margin: 0 0 11px;
+      color: #a87924;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(29px, 5.4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1.3px;
+      line-height: 1.1;
+    }
+    .intro {
+      max-width: 490px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .action {
+      display: flex;
+      width: 100%;
+      max-width: 455px;
+      min-height: 78px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 15px;
+      color: #fff;
+      font-size: clamp(23px, 4vw, 29px);
+      font-weight: 850;
+      letter-spacing: 1.4px;
+      text-decoration: none;
+      box-shadow: 0 9px 20px rgba(14,40,65,.2);
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    }
+    .action:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 13px 25px rgba(14,40,65,.23); }
+    .action:focus-visible { outline: 4px solid #84b9ee; outline-offset: 4px; }
+    .action.join {
+      background: linear-gradient(135deg, #aeb7c3, #8995a4);
+      box-shadow: none;
+      cursor: not-allowed;
+      pointer-events: none;
+      filter: saturate(.45);
+    }
+    .action.join.active {
+      background: linear-gradient(135deg, #16815b, #0d6548);
+      box-shadow: 0 9px 20px rgba(14,40,65,.2);
+      cursor: pointer;
+      pointer-events: auto;
+      filter: none;
+    }
+    .action.join.active:hover { filter: brightness(1.07); }
+    .below-action {
+      min-height: 22px;
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+      margin-top: 19px;
+    }
+    .tile {
+      min-width: 0;
+      padding: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 9px 28px rgba(16,29,51,.055);
+    }
+    .tile.survey { grid-column: 1 / -1; padding: 27px; }
+    .tile-icon {
+      display: flex;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 15px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #edf2f8;
+      font-size: 22px;
+    }
+    .tile h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+      line-height: 1.3;
+    }
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Safety reminder */
+    .safety {
+      border-color: #f1c9cd;
+      background: linear-gradient(145deg, #fff 0%, #fff8f8 100%);
+    }
+    .safety .tile-icon { background: #fde9eb; }
+    .safety h2 { color: #9f1d2b; }
+    .safety-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 15px;
+    }
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #5c3540;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.55;
+    }
+    .safety-symbol {
+      flex: 0 0 25px;
+      display: inline-flex;
+      width: 25px;
+      height: 25px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: #ffe5e8;
+      font-size: 15px;
+    }
+
+    /* Animated voucher feature */
+    .voucher {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e9c66f;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,.92), transparent 38%),
+        linear-gradient(145deg, #fff7df, #ffedbd);
+      box-shadow: 0 10px 30px rgba(173,124,28,.13);
+      animation: voucherGlow 2.8s ease-in-out infinite;
+    }
+    .voucher::after {
+      content: "BONUS";
+      position: absolute;
+      top: 17px;
+      right: -31px;
+      width: 112px;
+      padding: 6px 0;
+      transform: rotate(35deg);
+      background: #a87319;
+      color: #fff;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+    }
+    .voucher .tile-icon { background: #f8e3a8; }
+    .voucher h2 { color: #704b0c; }
+    .voucher-amount {
+      display: inline-block;
+      margin: 1px 0 10px;
+      color: #95630e;
+      font-size: clamp(34px, 5vw, 43px);
+      font-weight: 950;
+      letter-spacing: -1.8px;
+      line-height: 1;
+      animation: voucherBounce 2.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .voucher p { color: #705a32; }
+    .device-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 13px 0 12px;
+    }
+    .device {
+      display: inline-flex;
+      padding: 7px 11px;
+      align-items: center;
+      border: 1px solid rgba(150,101,14,.23);
+      border-radius: 999px;
+      background: rgba(255,255,255,.66);
+      color: #67450d;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    /* Check-in survey */
+    .survey {
+      background: linear-gradient(145deg, #fff, #f8faff);
+    }
+    .survey .tile-icon { background: #edf0ff; }
+    .survey h2 { font-size: 21px; }
+    .survey p { color: #53647a; }
+    .survey p + p { margin-top: 12px; }
+    .survey strong { color: #25364e; }
+    .income-callout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 17px 0 13px;
+      padding: 17px 19px;
+      border: 1px solid #d9e4f5;
+      border-radius: 15px;
+      background: linear-gradient(110deg, #edf4ff, #f7f9ff);
+    }
+    .income-label {
+      color: #4e6380;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .income-amount {
+      display: block;
+      margin-top: 4px;
+      color: #173e70;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .guideline-tag {
+      padding: 7px 10px;
+      border: 1px solid #c8d8ef;
+      border-radius: 999px;
+      background: #fff;
+      color: #385b87;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .survey .not-required {
+      margin-top: 0;
+      color: #526783;
+      font-size: 13px;
+    }
+    .footer {
+      padding: 22px 8px 0;
+      color: #8793a3;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    @keyframes voucherGlow {
+      0%, 100% { box-shadow: 0 10px 28px rgba(173,124,28,.12), 0 0 0 0 rgba(230,184,79,0); }
+      50% { box-shadow: 0 13px 34px rgba(173,124,28,.22), 0 0 0 5px rgba(230,184,79,.13); }
+    }
+    @keyframes voucherBounce {
+      0%, 76%, 100% { transform: translateY(0); }
+      84% { transform: translateY(-6px); }
+      91% { transform: translateY(0); }
+      96% { transform: translateY(-3px); }
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 19px 13px 30px;
+        background:
+          radial-gradient(ellipse at 50% -10%, rgba(53,91,137,.42), transparent 48%),
+          linear-gradient(180deg, var(--navy) 0, #162943 245px, var(--page) 245px, var(--page) 100%);
+      }
+      .join-card { padding: 31px 18px 25px; border-radius: 20px; }
+      .action { min-height: 70px; }
+      .tiles { grid-template-columns: 1fr; gap: 13px; margin-top: 14px; }
+      .tile.survey { grid-column: auto; padding: 22px 19px; }
+      .tile { padding: 21px; }
+      .income-callout { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="join-card" aria-labelledby="page-title">
+      <p class="eyebrow">Your presentation is ready</p>
+      <h1 id="page-title">Join the Live Presentation</h1>
+      <p class="intro">When you're ready and safely settled, use the button below to continue.</p>
+
+      <a id="joinButton" class="action join" href="https://live.travelaht.com/aht" aria-disabled="true" tabindex="-1">JOIN NOW</a>
+      <p class="below-action" id="actionNote" aria-live="polite">The JOIN NOW button will become available when access opens.</p>
+    </section>
+
+    <section class="tiles" aria-label="Important reminders">
+      <article class="tile safety">
+        <div class="tile-icon" aria-hidden="true">⚠️</div>
+        <h2>PLEASE PAUSE BEFORE YOU JOIN</h2>
+        <p>Your safety and full attention matter. Please connect only when you can comfortably focus on the presentation.</p>
+        <div class="safety-list">
+          <div class="safety-item"><span class="safety-symbol" aria-hidden="true">🚫</span><span><strong>Do not join while driving</strong> or riding in a moving vehicle.</span></div>
+          <div class="safety-item"><span class="safety-symbol" aria-hidden="true">⛔</span><span><strong>Do not join while working</strong> or multitasking. Please wait until you can give the presentation your attention.</span></div>
+        </div>
+      </article>
+
+      <article class="tile voucher">
+        <div class="tile-icon" aria-hidden="true">🎁</div>
+        <h2>EXTRA REWARDS VOUCHER</h2>
+        <div class="voucher-amount">$100</div>
+        <p><strong>Connect using a:</strong></p>
+        <div class="device-list" aria-label="Eligible devices">
+          <span class="device">💻 Laptop</span>
+          <span class="device">🖥️ PC / Desktop</span>
+          <span class="device">📱 Tablet</span>
+        </div>
+        <p>Receive an additional <strong>$100 Rewards Voucher</strong> when you connect on a laptop, PC/desktop, or tablet. The wider screen makes the presentation easier to view and helps provide a more stable experience.</p>
+      </article>
+
+      <article class="tile survey">
+        <div class="tile-icon" aria-hidden="true">🗒️</div>
+        <h2>One Quick Step When You Join</h2>
+        <p>When you join, please complete a <strong>brief audience check-in</strong>. It may ask about <strong>U.S./Canadian residency</strong> and <strong>combined annual household income.</strong></p>
+        <p><strong>What does combined annual household income mean?</strong></p>
+        <p>The <strong>total income</strong> of <strong>you, your spouse or partner, and contributing family members in a year.</strong></p>
+
+        <div class="income-callout">
+          <div>
+            <span class="income-label">Suggested annual household income</span>
+            <span class="income-amount">Above $50,000/year</span>
+          </div>
+          <span class="guideline-tag">GUIDELINE ONLY</span>
+        </div>
+        <p class="not-required">This is a guideline, <strong>not a requirement</strong> to participate.</p>
+
+        <p><strong>Your answers will not affect your eligibility to participate</strong>—you are already invited. These questions help us profile our audience for research purposes. You can review and answer them when the presentation opens; there’s nothing else to fill out on this page.</p>
+        <p>Thank you, and we look forward to seeing you!</p>
+      </article>
+    </section>
+
+    <footer class="footer">Aloha Tours &amp; Travel</footer>
+  </main>
+
+  <script>
+    (function () {
+      const joinButton = document.getElementById('joinButton');
+      const actionNote = document.getElementById('actionNote');
+      const joinUrl = 'https://live.travelaht.com/aht';
+
+      function updateButton() {
+        // Use Eastern Time; this automatically accounts for EST/EDT daylight saving changes.
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(new Date());
+
+        const hour = Number(parts.find(part => part.type === 'hour').value);
+        const minute = Number(parts.find(part => part.type === 'minute').value);
+        const minutesSinceMidnight = hour * 60 + minute;
+
+        // JOIN NOW is active from 12:45 PM inclusive until 7:45 PM exclusive, Eastern Time.
+        const joinIsActive = minutesSinceMidnight >= (12 * 60 + 45) &&
+                             minutesSinceMidnight < (19 * 60 + 45);
+
+        joinButton.classList.toggle('active', joinIsActive);
+        if (joinIsActive) {
+          joinButton.href = joinUrl;
+          joinButton.removeAttribute('aria-disabled');
+          joinButton.removeAttribute('tabindex');
+          actionNote.textContent = 'You can now join the live presentation.';
+        } else {
+          joinButton.removeAttribute('href');
+          joinButton.setAttribute('aria-disabled', 'true');
+          joinButton.setAttribute('tabindex', '-1');
+          actionNote.textContent = 'The JOIN NOW button will become available when access opens.';
+        }
+      }
+
+      updateButton();
+      window.setInterval(updateButton, 10000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updateButton();
+      });
+    })();
+  </script>
+</body>
+</html>
