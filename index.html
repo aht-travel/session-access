@@ -154,6 +154,157 @@
       line-height: 1.7;
     }
 
+
+    /* Zoom connection choices */
+    .connect-panel {
+      display: none;
+      margin: 22px auto 0;
+      padding: 25px;
+      max-width: 680px;
+      text-align: left;
+      border: 1px solid #dce5ef;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f8fbff, #fff);
+      box-shadow: 0 12px 32px rgba(16,29,51,.09);
+      animation: panelIn .28s ease-out;
+    }
+    .connect-panel.visible { display: block; }
+    .connect-heading {
+      margin: 0 0 7px;
+      color: var(--navy);
+      text-align: center;
+      font-size: clamp(20px, 3.5vw, 25px);
+      font-weight: 850;
+      letter-spacing: -.5px;
+    }
+    .connect-subheading {
+      margin: 0 0 19px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .connect-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .connect-option {
+      display: flex;
+      min-height: 164px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 19px;
+      border: 1px solid #dce4ee;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .connect-option:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16,29,51,.10); }
+    .connect-option:focus-visible { outline: 3px solid #84b9ee; outline-offset: 3px; }
+    .connect-option .option-icon { margin-bottom: 11px; font-size: 27px; }
+    .connect-option strong { display: block; margin-bottom: 7px; color: var(--navy); font-size: 17px; }
+    .connect-option span:last-child { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .connect-option.recommended {
+      position: relative;
+      border: 2px solid #d9a936;
+      background: linear-gradient(145deg, #fff9e9, #fff0c7);
+      box-shadow: 0 0 0 3px rgba(230,184,79,.13), 0 9px 24px rgba(173,124,28,.13);
+      animation: recommendedPulse 1.9s ease-in-out infinite;
+    }
+    .recommended-label {
+      display: inline-block;
+      margin-bottom: 9px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #936416;
+      color: white;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .connect-option.recommended strong { color: #704b0c; }
+    .connect-option.recommended span:last-child { color: #705a32; }
+    .voucher-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      align-self: stretch;
+      margin-top: 12px;
+      padding: 10px 11px;
+      border: 1px solid #d6a43a;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #fff0bd, #ffe29a, #fff0bd);
+      color: #68450a !important;
+      font-size: 12px !important;
+      font-weight: 900;
+      line-height: 1.4 !important;
+      text-align: center;
+      box-shadow: 0 0 0 0 rgba(214,164,58,.42);
+      animation: voucherCalloutPulse 1.55s ease-in-out infinite;
+    }
+    .voucher-pulse .gift-icon { font-size: 19px; flex: 0 0 auto; }
+    .connect-instructions {
+      display: none;
+      margin-top: 17px;
+      padding: 21px;
+      border: 1px solid #d9e4f5;
+      border-radius: 16px;
+      background: #f5f8fd;
+      animation: panelIn .25s ease-out;
+    }
+    .connect-instructions.visible { display: block; }
+    .connect-instructions h3 { margin: 0 0 13px; color: var(--navy); font-size: 19px; }
+    .method {
+      padding: 14px 0;
+      border-top: 1px solid #e0e8f2;
+    }
+    .method:first-of-type { border-top: 0; padding-top: 0; }
+    .method h4 { margin: 0 0 7px; color: #24466d; font-size: 15px; }
+    .method p { margin: 0; color: #52647a; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+    .method a { color: #145b9b; font-weight: 800; }
+    .meeting-details {
+      display: grid;
+      gap: 8px;
+      margin-top: 9px;
+      padding: 13px 15px;
+      border: 1px solid #dbe5f1;
+      border-radius: 11px;
+      background: white;
+      color: #263c56;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .back-button {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 9px 13px;
+      border: 1px solid #cbd7e5;
+      border-radius: 9px;
+      background: white;
+      color: #38516e;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    @keyframes recommendedPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(230,184,79,.12), 0 9px 24px rgba(173,124,28,.12); }
+      50% { transform: scale(1.018); box-shadow: 0 0 0 7px rgba(230,184,79,.20), 0 13px 30px rgba(173,124,28,.20); }
+    }
+    @keyframes voucherCalloutPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214,164,58,.34); filter: brightness(1); }
+      50% { transform: scale(1.035); box-shadow: 0 0 0 6px rgba(214,164,58,.16); filter: brightness(1.06); }
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Safety reminder */
     .safety {
       border-color: #f1c9cd;
@@ -323,6 +474,10 @@
       .join-card { padding: 31px 18px 25px; border-radius: 20px; }
       .action { min-height: 70px; }
       .tiles { grid-template-columns: 1fr; gap: 13px; margin-top: 14px; }
+      .connect-panel { padding: 19px 15px; }
+      .connect-options { grid-template-columns: 1fr; }
+      .connect-option { min-height: auto; }
+      .connect-instructions { padding: 17px 15px; }
       .tile.survey { grid-column: auto; padding: 22px 19px; }
       .tile { padding: 21px; }
       .income-callout { align-items: flex-start; flex-direction: column; }
@@ -346,6 +501,46 @@
 
       <a id="joinButton" class="action join" href="https://live.travelaht.com/aht" aria-disabled="true" tabindex="-1">JOIN NOW</a>
       <p class="below-action" id="actionNote" aria-live="polite">The JOIN NOW button will become available when access opens.</p>
+    </section>
+
+    <section class="connect-panel" id="connectPanel" aria-labelledby="connectHeading" aria-hidden="true">
+      <h2 class="connect-heading" id="connectHeading">How would you like to connect on Zoom?</h2>
+      <p class="connect-subheading">Choose the device you’ll use to watch the presentation.</p>
+
+      <div class="connect-options" id="connectOptions">
+        <button class="connect-option" id="mobileOption" type="button">
+          <span class="option-icon" aria-hidden="true">📱</span>
+          <strong>Mobile phone</strong>
+          <span>Tap here to open the Zoom presentation on your phone.</span>
+        </button>
+
+        <button class="connect-option recommended" id="wideOption" type="button">
+          <span class="recommended-label">★ Recommended option</span>
+          <span class="option-icon" aria-hidden="true">💻</span>
+          <strong>Wide-screen device</strong>
+          <span>Join using a laptop, desktop, or tablet for a better viewing experience.</span>
+          <span class="voucher-pulse"><span class="gift-icon" aria-hidden="true">🎁</span> Connect this way &amp; receive an EXTRA $100 Rewards Voucher!</span>
+        </button>
+      </div>
+
+      <div class="connect-instructions" id="wideInstructions" aria-live="polite">
+        <h3>Connect using your laptop, desktop, or tablet</h3>
+        <div class="method">
+          <h4>Method 1: Join through your web browser</h4>
+          <p>Open a web browser on your laptop, desktop, or tablet, such as Chrome or Safari, then type or tap this link:<br>
+            <a href="https://live.travelaht.com/aht" target="_blank" rel="noopener noreferrer">https://live.travelaht.com/aht</a>
+          </p>
+        </div>
+        <div class="method">
+          <h4>Method 2: Join through the Zoom app</h4>
+          <p>Open the Zoom app and click <strong>JOIN</strong>. You do not need to sign in. Enter the meeting details below.</p>
+          <div class="meeting-details">
+            <div>Meeting ID: <span>917 5014 9037</span></div>
+            <div>Passcode: <span>#2026</span></div>
+          </div>
+        </div>
+        <button class="back-button" id="backToOptions" type="button">← Back to device options</button>
+      </div>
     </section>
 
     <section class="tiles" aria-label="Important reminders">
@@ -400,7 +595,23 @@
     (function () {
       const joinButton = document.getElementById('joinButton');
       const actionNote = document.getElementById('actionNote');
+      const connectPanel = document.getElementById('connectPanel');
+      const connectOptions = document.getElementById('connectOptions');
+      const wideInstructions = document.getElementById('wideInstructions');
+      const mobileOption = document.getElementById('mobileOption');
+      const wideOption = document.getElementById('wideOption');
+      const backToOptions = document.getElementById('backToOptions');
       const joinUrl = 'https://live.travelaht.com/aht';
+      let joinIsActive = false;
+
+      function showConnectionOptions() {
+        if (!joinIsActive) return;
+        connectPanel.classList.add('visible');
+        connectPanel.setAttribute('aria-hidden', 'false');
+        wideInstructions.classList.remove('visible');
+        connectOptions.style.display = 'grid';
+        connectPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
 
       function updateButton() {
         // Use Eastern Time; this automatically accounts for EST/EDT daylight saving changes.
@@ -416,22 +627,48 @@
         const minutesSinceMidnight = hour * 60 + minute;
 
         // JOIN NOW is active from 12:45 PM inclusive until 7:45 PM exclusive, Eastern Time.
-        const joinIsActive = minutesSinceMidnight >= (12 * 60 + 45) &&
-                             minutesSinceMidnight < (19 * 60 + 45);
+        joinIsActive = minutesSinceMidnight >= (12 * 60 + 45) &&
+                       minutesSinceMidnight < (19 * 60 + 45);
 
         joinButton.classList.toggle('active', joinIsActive);
         if (joinIsActive) {
-          joinButton.href = joinUrl;
           joinButton.removeAttribute('aria-disabled');
           joinButton.removeAttribute('tabindex');
-          actionNote.textContent = 'You can now join the live presentation.';
+          actionNote.textContent = 'Choose how you would like to connect to Zoom.';
         } else {
-          joinButton.removeAttribute('href');
           joinButton.setAttribute('aria-disabled', 'true');
           joinButton.setAttribute('tabindex', '-1');
           actionNote.textContent = 'The JOIN NOW button will become available when access opens.';
+          connectPanel.classList.remove('visible');
+          connectPanel.setAttribute('aria-hidden', 'true');
+          wideInstructions.classList.remove('visible');
+          connectOptions.style.display = 'grid';
         }
       }
+
+      joinButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        updateButton();
+        if (joinIsActive) showConnectionOptions();
+      });
+
+      mobileOption.addEventListener('click', function () {
+        updateButton();
+        if (joinIsActive) window.location.href = joinUrl;
+      });
+
+      wideOption.addEventListener('click', function () {
+        updateButton();
+        if (!joinIsActive) return;
+        connectOptions.style.display = 'none';
+        wideInstructions.classList.add('visible');
+        wideInstructions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      backToOptions.addEventListener('click', function () {
+        wideInstructions.classList.remove('visible');
+        connectOptions.style.display = 'grid';
+      });
 
       updateButton();
       window.setInterval(updateButton, 10000);
